@@ -202,7 +202,7 @@ const config: ClinicConfig = {
     subheadline: 'Врачи 1-й и высшей категории, своя зуботехническая лаборатория и цены на сайте до первого визита.',
     trust: [
       { value: '5,0', label: 'рейтинг на Яндекс Картах' },
-      { value: '95', label: 'оценок пациентов' },
+      { value: '94', label: 'оценок пациентов' },
       { value: '15+', label: 'лет работы' },
     ],
     image: '/images/hero.webp',
@@ -321,7 +321,7 @@ const config: ClinicConfig = {
   reviews: {
     title: 'Отзывы пациентов на Яндекс Картах',
     rating: '5,0',
-    ratingCount: 95,
+    ratingCount: 94,
     reviewCount: 57,
     yandexUrl: 'https://yandex.by/maps/org/medstar/1116421904/reviews/',
     widgetUrl: 'https://yandex.ru/maps-reviews-widget/1116421904?comments',
