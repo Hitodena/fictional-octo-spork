@@ -191,29 +191,14 @@ const config: ClinicConfig = {
     messengers: {
       title: 'Напишите нам',
       subtitle: 'Быстрая связь в мессенджерах - ответим в рабочее время',
-      items: [
-        {
-          id: 'telegram',
-          label: 'Telegram',
-          href: 'https://t.me/username',
-        },
-        {
-          id: 'whatsapp',
-          label: 'WhatsApp',
-          href: 'https://wa.me/375293560594',
-        },
-        {
-          id: 'viber',
-          label: 'Viber',
-          href: 'viber://chat?number=%2B375293560594',
-        },
-      ],
+      // Пусто, пока у клиники нет мессенджеров: блок скрыт. Пример: { id: 'viber', label: 'Viber', href: 'viber://chat?number=%2B375...' }
+      items: [],
     },
   },
 
   hero: {
     eyebrow: '5 минут от метро «Институт культуры»',
-    headline: 'Стоматология в центре Минска, где лечат без боли и лишних трат',
+    headline: 'Стоматология в центре Минска, где лечат бережно и без лишних трат',
     subheadline: 'Врачи 1-й и высшей категории, своя зуботехническая лаборатория и цены на сайте до первого визита.',
     trust: [
       { value: '5,0', label: 'рейтинг на Яндекс Картах' },
@@ -299,18 +284,6 @@ const config: ClinicConfig = {
         description: 'Врач стоматолог-ортопед 1-й категории',
         photo: '/images/team/doctor-4.webp',
       },
-      {
-        name: 'Анна Ковальчук',
-        role: 'Хирург',
-        description: 'Врач стоматолог-хирург 1-й категории',
-        photo: '/images/team/doctor-1.webp',
-      },
-      {
-        name: 'Дмитрий Савельев',
-        role: 'Имплантолог',
-        description: 'Врач стоматолог-хирург высшей категории',
-        photo: '/images/team/doctor-2.webp',
-      },
     ],
   },
 
@@ -376,7 +349,7 @@ const config: ClinicConfig = {
 
   prices: {
     title: 'Цены на хирургическую стоматологию',
-    subtitle: 'Без скрытых доплат: стоимость известна до начала лечения',
+    subtitle: 'Цены из прайса клиники',
     note: 'Итоговую стоимость лечения уточняйте у администратора после осмотра врача.',
     items: [
       { name: 'Консультация врача-стоматолога-хирурга', price: '26,09 руб.' },

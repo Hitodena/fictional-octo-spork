@@ -16,7 +16,7 @@ const messengerMeta: Record<string, { className: string }> = {
         <h2>Контакты</h2>
       </div>
 
-      <div class="messengers" aria-label="Мессенджеры">
+      <div v-if="clinic.contacts.messengers.items.length" class="messengers" aria-label="Мессенджеры">
         <div class="messengers__copy">
           <p class="messengers__eyebrow">Мессенджеры</p>
           <h3>{{ clinic.contacts.messengers.title }}</h3>
