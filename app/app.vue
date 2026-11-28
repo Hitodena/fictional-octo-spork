@@ -2,25 +2,25 @@
   <div>
     <a class="skip-link" href="#main">Перейти к содержимому</a>
     <AppHeader />
-    <!-- Порядок по пути пациента: обещание → доверие → что лечим → сколько стоит → соц. доказательство → кто лечит → действие -->
+    <!-- Порядок по пути пациента: что лечим, сколько стоит, кто лечит, вопросы, запись, как добраться -->
     <main id="main">
       <SectionsHeroSection />
-      <SectionsAdvantagesSection />
       <SectionsServicesSection />
       <SectionsPricesSection />
       <SectionsReviewsSection />
       <SectionsTeamSection />
       <SectionsAboutSection />
-      <SectionsBookingSection />
+      <SectionsAdvantagesSection />
       <SectionsFaqSection />
+      <SectionsBookingSection />
       <SectionsContactsSection />
     </main>
     <AppFooter />
     <div class="mobile-cta">
-      <a class="btn btn-ghost-dark" :href="clinic.contacts.phones[1]?.href ?? clinic.contacts.phones[0]?.href">
+      <a class="btn" :href="clinic.contacts.phones[1]?.href ?? clinic.contacts.phones[0]?.href">
         <UiIcon name="phone" :size="18" /> Позвонить
       </a>
-      <a class="btn btn-primary" href="#booking">Записаться</a>
+      <a class="btn btn--solid" href="#booking">Записаться</a>
     </div>
   </div>
 </template>
@@ -31,6 +31,11 @@ const { seo, contacts, brand, reviews, services, prices } = clinic
 
 useHead({
   script: [
+    {
+      // Hallmark slots: swap in the clinic's own photos without touching the layout, drop a stand-in that fails to load
+      tagPosition: 'bodyClose',
+      innerHTML: "window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector('[data-slot=\"' + k + '\"]'); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } }; document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });",
+    },
     {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({

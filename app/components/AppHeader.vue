@@ -30,11 +30,12 @@ function closeMenu() {
 }
 </script>
 
+
 <template>
   <header class="header" :class="{ 'is-scrolled': scrolled }">
     <div class="container header__inner">
-      <a class="brand" href="#top" @click="closeMenu">
-        <img :src="clinic.brand.logo" :alt="clinic.brand.name" width="148" height="36" />
+      <a class="brand" href="#top" :aria-label="`${clinic.brand.name}, наверх`" @click="closeMenu">
+        <img :src="clinic.brand.logo" :alt="clinic.brand.name" width="140" height="40" />
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
@@ -52,7 +53,7 @@ function closeMenu() {
         </a>
       </div>
 
-      <a class="btn btn-primary header__cta" href="#booking">Запись</a>
+      <a class="btn header__cta" href="#booking">Записаться</a>
 
       <button
         class="burger"
@@ -81,84 +82,96 @@ function closeMenu() {
         <a
           v-for="phone in clinic.contacts.phones"
           :key="phone.href"
+          class="link"
           :href="phone.href"
         >
           {{ phone.display }}
         </a>
       </div>
-      <a class="btn btn-primary" href="#booking" @click="closeMenu">Записаться</a>
+      <a class="btn" href="#booking" @click="closeMenu">Записаться</a>
     </div>
   </header>
 </template>
 
 <style scoped>
+/* Slab: one full-width bar of paper-2, the ink rule appears once the page moves */
 .header {
   position: sticky;
   top: 0;
-  z-index: 50;
-  height: var(--header-h);
-  backdrop-filter: blur(12px);
-  background: rgba(240, 253, 250, 0.82);
-  border-bottom: 1px solid transparent;
-  transition: background 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+  z-index: var(--z-sticky-nav);
+  background: var(--color-paper-2);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+  transition: border-color var(--dur-short) var(--ease-out);
 }
 
 .header.is-scrolled {
-  background: rgba(255, 255, 255, 0.92);
-  border-bottom-color: var(--color-border);
-  box-shadow: var(--shadow-sm);
+  border-bottom-color: var(--color-ink);
 }
 
 .header__inner {
-  height: 100%;
+  height: var(--nav-h);
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-lg);
+}
+
+.brand {
+  flex-shrink: 0;
+  border-radius: 2px;
 }
 
 .brand img {
-  height: 36px;
+  height: 32px;
   width: auto;
+}
+
+.brand:focus-visible,
+.nav a:focus-visible,
+.phone:focus-visible,
+.mobile nav a:focus-visible,
+.burger:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
 }
 
 .nav {
   display: none;
-  gap: 1.35rem;
-  margin-left: 1.5rem;
+  gap: var(--space-lg);
+  margin-left: var(--space-xl);
 }
 
-.nav a {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.92rem;
-  color: var(--color-text);
-  opacity: 0.85;
-  transition: color 180ms ease, opacity 180ms ease;
+.nav a,
+.phone {
+  font-size: var(--text-sm);
+  color: var(--color-ink-2);
+  white-space: nowrap;
+  transition: color var(--dur-short) var(--ease-out);
 }
 
-.nav a:hover {
-  color: var(--color-primary-dark);
-  opacity: 1;
+.nav a:hover,
+.phone:hover {
+  color: var(--color-accent);
+}
+
+.nav a:active,
+.phone:active {
+  color: var(--color-ink);
 }
 
 .header__phones {
   display: none;
-  flex-direction: column;
+  gap: var(--space-lg);
   margin-left: auto;
-  line-height: 1.25;
 }
 
 .phone {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--color-primary-dark);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .header__cta {
   display: none;
-  margin-left: 0.75rem;
-  min-height: 42px;
-  padding-inline: 1rem;
+  min-height: 44px;
 }
 
 .burger {
@@ -168,56 +181,44 @@ function closeMenu() {
   width: 44px;
   height: 44px;
   border: 0;
+  border-radius: 2px;
   background: transparent;
-  color: var(--color-text);
+  color: var(--color-ink);
   cursor: pointer;
-  border-radius: var(--radius-sm);
 }
 
-.burger:focus-visible {
-  outline: 3px solid var(--color-secondary);
-  outline-offset: 2px;
+.burger:active {
+  color: var(--color-accent);
 }
 
 .mobile {
   display: grid;
-  gap: 1rem;
-  padding: 1rem 1.25rem 1.5rem;
-  background: #fff;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.mobile[hidden] {
-  display: none;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--gutter) var(--space-lg);
+  background: var(--color-paper-2);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 .mobile nav {
   display: grid;
-  gap: 0.25rem;
 }
 
 .mobile nav a {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  padding: 0.75rem 0.25rem;
-  border-bottom: 1px solid var(--color-border);
+  padding-block: var(--space-sm);
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+  border-bottom: var(--rule-hair) solid var(--color-rule);
 }
 
 .mobile__phones {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--space-xs);
 }
 
-.mobile__phones a {
-  font-weight: 600;
-  color: var(--color-primary-dark);
-}
-
-@media (min-width: 960px) {
-  .nav {
-    display: flex;
-  }
-
+@media (min-width: 60rem) {
+  .nav,
   .header__phones {
     display: flex;
   }
@@ -229,6 +230,12 @@ function closeMenu() {
   .burger,
   .mobile {
     display: none !important;
+  }
+}
+
+@media (min-width: 60rem) and (max-width: 75rem) {
+  .header__phones .phone:first-child {
+    display: none;
   }
 }
 </style>

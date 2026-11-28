@@ -1,205 +1,196 @@
 <script setup lang="ts">
 const clinic = useClinic()
-
+const [lead, ...rest] = clinic.reviews.items
 </script>
 
 <template>
-  <section id="reviews" class="section reviews">
-    <div class="container">
-      <div class="reviews__head">
-        <div class="section-heading">
-          <h2>{{ clinic.reviews.title }}</h2>
-        </div>
+  <section id="reviews" class="section section--gap reviews">
+    <div class="container split">
+      <div class="head">
+        <h2>{{ clinic.reviews.title }}</h2>
         <a
           class="score"
           :href="clinic.reviews.yandexUrl"
           target="_blank"
           rel="noopener noreferrer"
         >
-          <strong>{{ clinic.reviews.rating }}</strong>
+          <strong class="score__value">{{ clinic.reviews.rating }}</strong>
           <span class="stars" aria-hidden="true">
             <UiIcon v-for="n in 5" :key="n" name="star" :size="16" />
           </span>
-          <span class="score__meta">
-            {{ clinic.reviews.ratingCount }} оценок · {{ clinic.reviews.reviewCount }} отзывов
+          <span class="label">
+            {{ clinic.reviews.ratingCount }} оценки<br />
+            {{ clinic.reviews.reviewCount }} отзывов на Яндекс Картах
           </span>
         </a>
       </div>
 
-      <div class="reviews__grid">
-        <blockquote v-for="item in clinic.reviews.items" :key="item.name">
-          <div class="stars" :aria-label="`Оценка ${item.rating} из 5`">
-            <UiIcon v-for="n in item.rating" :key="n" name="star" :size="16" />
-          </div>
-          <p>«{{ item.text }}»</p>
-          <footer>
-            <span class="avatar" aria-hidden="true">{{ item.name[0] }}</span>
-            <span>
-              {{ item.name }}
-              <small>{{ item.date }} · Яндекс Карты</small>
+      <div class="body">
+        <figure v-if="lead" class="quote quote--lead">
+          <blockquote>
+            <p>«{{ lead.text }}»</p>
+          </blockquote>
+          <figcaption>
+            <span class="stars" :aria-label="`Оценка ${lead.rating} из 5`">
+              <UiIcon v-for="n in lead.rating" :key="n" name="star" :size="16" />
             </span>
-          </footer>
-        </blockquote>
-      </div>
+            <span><strong>{{ lead.name }}</strong>, <time>{{ lead.date }}</time></span>
+          </figcaption>
+        </figure>
 
-      <div class="widget">
-        <iframe
-          title="Все отзывы о MedStar на Яндекс Картах"
-          :src="clinic.reviews.widgetUrl"
-          loading="lazy"
-        />
-      </div>
+        <div class="quotes">
+          <figure v-for="item in rest" :key="item.name" class="quote">
+            <blockquote>
+              <p>«{{ item.text }}»</p>
+            </blockquote>
+            <figcaption>
+              <span class="stars" :aria-label="`Оценка ${item.rating} из 5`">
+                <UiIcon v-for="n in item.rating" :key="n" name="star" :size="16" />
+              </span>
+              <span><strong>{{ item.name }}</strong>, <time>{{ item.date }}</time></span>
+            </figcaption>
+          </figure>
+        </div>
 
-      <div class="reviews__actions">
-        <a
-          class="btn btn-secondary"
-          :href="clinic.reviews.yandexUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Все {{ clinic.reviews.reviewCount }} отзывов на Яндекс Картах
-          <UiIcon name="arrow" :size="18" />
-        </a>
-        <a class="btn btn-primary" href="#booking">Записаться к этим врачам</a>
+        <div class="widget">
+          <iframe
+            title="Все отзывы о MedStar на Яндекс Картах"
+            :src="clinic.reviews.widgetUrl"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="reviews__actions">
+          <a class="btn" href="#booking">Записаться к этим врачам</a>
+          <a
+            class="link"
+            :href="clinic.reviews.yandexUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Все {{ clinic.reviews.reviewCount }} отзывов на Яндекс Картах
+          </a>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.reviews__grid {
-  display: grid;
-  gap: 1.25rem;
-}
-
-.reviews__head {
-  display: grid;
-  gap: 1rem;
-  align-items: end;
-  margin-bottom: 2.5rem;
-}
-
-.reviews__head .section-heading {
-  margin-bottom: 0;
-}
-
 .score {
   display: grid;
   justify-items: start;
-  gap: 0.2rem;
-  padding: 1rem 1.25rem;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-md);
-  transition: transform 200ms ease;
+  gap: var(--space-xs);
+  margin-top: var(--space-xl);
+  border-radius: 2px;
 }
 
-.score:hover {
-  transform: translateY(-2px);
+.score__value {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(5rem, 8vw, 8.5rem);
+  line-height: 0.9;
+  letter-spacing: var(--tracking-statement);
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-short) var(--ease-out);
 }
 
-.score strong {
-  font-family: var(--font-heading);
-  font-size: 2.4rem;
-  line-height: 1;
+.score:hover .score__value {
+  color: var(--color-accent);
 }
 
-.score .stars {
-  margin: 0;
+.score:active .score__value {
+  color: var(--color-ink-2);
 }
 
-.score__meta {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
-blockquote {
-  margin: 0;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  background: var(--color-surface);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  transition: transform 220ms ease, box-shadow 220ms ease;
-}
-
-blockquote:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+.score:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
 }
 
 .stars {
-  display: flex;
-  gap: 0.2rem;
-  color: var(--color-star);
-  margin-bottom: 0.85rem;
+  display: inline-flex;
+  gap: var(--space-2xs);
+  color: var(--color-accent);
 }
 
-blockquote p {
-  color: var(--color-text);
-  font-size: 1rem;
-  margin-bottom: 1.25rem;
-  flex: 1;
+.quote {
+  margin: 0;
 }
 
-footer {
+.quote blockquote {
+  margin: 0;
+}
+
+.quote p {
+  max-width: 60ch;
+  hanging-punctuation: first;
+}
+
+.quote--lead p {
+  font-family: var(--font-display);
+  font-weight: var(--statement-weight);
+  font-size: var(--text-2xl);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  max-width: 34ch;
+}
+
+.quote figcaption {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--color-primary-dark);
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
-footer small {
-  display: block;
-  font-family: var(--font-body);
+.quote figcaption strong {
   font-weight: 400;
-  color: var(--color-text-muted);
+  color: var(--color-ink);
 }
 
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+.quotes {
   display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  background: linear-gradient(145deg, #cffafe, #a5f3fc);
+  gap: var(--space-xl) var(--gap-columns);
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
 .widget {
-  max-width: 760px;
-  margin: 2rem auto 0;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-md);
-  background: var(--color-surface);
+  margin-top: var(--space-2xl);
+  border-top: var(--rule-head) solid var(--color-ink);
+  padding-top: var(--space-lg);
 }
 
 .widget iframe {
   display: block;
   width: 100%;
-  height: 520px;
+  height: 560px;
   border: 0;
+  background: var(--color-card);
 }
 
 .reviews__actions {
   display: flex;
-  justify-content: center;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+  align-items: center;
+  gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-xl);
 }
 
-@media (min-width: 900px) {
-  .reviews__head {
-    grid-template-columns: 1fr auto;
+@media (min-width: 48rem) {
+  .quotes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .reviews__grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+h2 {
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 </style>

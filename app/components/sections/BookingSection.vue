@@ -48,19 +48,22 @@ async function onSubmit() {
 </script>
 
 <template>
-  <section id="booking" class="section booking">
-    <div class="container booking__wrap">
+  <section id="booking" class="section section--gap section--paper-2 booking">
+    <div class="container booking__grid">
       <div class="booking__intro">
         <h2>{{ clinic.booking.title }}</h2>
-        <p>{{ clinic.booking.subtitle }}</p>
-        <ul>
+        <p class="lead">{{ clinic.booking.subtitle }}</p>
+        <ul class="booking__phones">
           <li v-for="phone in clinic.contacts.phones" :key="phone.href">
-            <a :href="phone.href">{{ phone.display }}</a>
+            <span class="label">{{ phone.label }}</span>
+            <a class="link" :href="phone.href">{{ phone.display }}</a>
           </li>
         </ul>
       </div>
 
-      <form class="booking__form" novalidate @submit.prevent="onSubmit">
+      <form class="card stock" novalidate @submit.prevent="onSubmit">
+        <p class="card__house" aria-hidden="true">{{ clinic.brand.name }}</p>
+
         <div class="field">
           <label for="name">Имя</label>
           <input id="name" v-model="form.name" type="text" name="name" autocomplete="name" required />
@@ -73,6 +76,7 @@ async function onSubmit() {
             v-model="form.phone"
             type="tel"
             name="phone"
+            inputmode="tel"
             autocomplete="tel"
             placeholder="+375 __ ___-__-__"
             required
@@ -94,14 +98,23 @@ async function onSubmit() {
           <textarea id="comment" v-model="form.comment" name="comment" rows="3" />
         </div>
 
-        <p v-if="status === 'error'" class="feedback feedback--error" role="alert">
-          {{ errorMsg }}
-        </p>
-        <p v-if="status === 'success'" class="feedback feedback--ok" role="status">
-          {{ clinic.booking.successMessage }}
+        <p class="feedback" :class="{ 'feedback--error': status === 'error' }" aria-live="polite">
+          <span v-if="status === 'error'" role="alert">{{ errorMsg }}</span>
+          <template v-else-if="status === 'success'">
+            {{
+              clinic.booking.submitMode === 'mailto'
+                ? 'Открылось письмо с заявкой. Отправьте его, и администратор перезвонит.'
+                : clinic.booking.successMessage
+            }}
+          </template>
         </p>
 
-        <button class="btn btn-primary" type="submit" :disabled="status === 'loading'">
+        <button
+          class="btn card__submit"
+          type="submit"
+          :disabled="status === 'loading'"
+          :aria-busy="status === 'loading'"
+        >
           {{ status === 'loading' ? 'Отправка…' : clinic.booking.submitLabel }}
         </button>
       </form>
@@ -110,73 +123,91 @@ async function onSubmit() {
 </template>
 
 <style scoped>
-.booking {
-  background:
-    linear-gradient(135deg, rgba(8, 145, 178, 0.12), rgba(34, 211, 238, 0.08)),
-    #e6fffa;
-}
-
-.booking__wrap {
+.booking__grid {
   display: grid;
-  gap: 2rem;
-  align-items: start;
+  gap: var(--space-2xl) var(--gap-columns);
+  align-items: center;
 }
 
-.booking__intro h2 {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  margin-bottom: 0.65rem;
+.booking__intro .lead {
+  margin-top: var(--space-md);
+  color: var(--color-ink-2);
+  max-width: 36ch;
 }
 
-.booking__intro p {
-  color: var(--color-text-muted);
-  margin-bottom: 1.25rem;
-}
-
-.booking__intro ul {
-  list-style: none;
-  margin: 0;
+.booking__phones {
+  display: grid;
+  gap: var(--space-md);
+  margin: var(--space-xl) 0 0;
   padding: 0;
-  display: grid;
-  gap: 0.4rem;
+  list-style: none;
 }
 
-.booking__intro a {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--color-primary-dark);
+.booking__phones li {
+  display: grid;
+  gap: var(--space-2xs);
 }
 
-.booking__form {
-  background: #fff;
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-md);
+.booking__phones .link {
+  justify-self: start;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The booking as a letterpress card: the house name pressed, ruled lines to write on */
+.card {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-lg);
+  padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+  text-shadow: 0 1px 0 var(--lit);
+}
+
+.card > * {
+  position: relative;
+}
+
+/* the mat belongs to the hero print alone; the card keeps its cotton and light */
+.card::before {
+  display: none;
+}
+
+.card__house {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: var(--display-weight);
+  color: var(--color-ink-2);
 }
 
 .field {
   display: grid;
-  gap: 0.4rem;
+  gap: var(--space-2xs);
 }
 
 label {
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
 input,
 select,
 textarea {
   width: 100%;
-  min-height: 48px;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background: #fff;
-  color: var(--color-text);
-  transition: border-color 180ms ease, box-shadow 180ms ease;
+  min-height: 52px;
+  padding: var(--space-xs) var(--space-2xs);
+  border: 0;
+  border-bottom: var(--rule-hair) solid var(--color-muted);
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-md);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
+
+select {
+  appearance: none;
+  cursor: pointer;
 }
 
 textarea {
@@ -184,37 +215,67 @@ textarea {
   resize: vertical;
 }
 
+input::placeholder {
+  color: var(--color-pencil);
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-bottom-color: var(--color-ink);
+}
+
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid var(--color-secondary);
-  outline-offset: 1px;
-  border-color: var(--color-primary);
+  outline-color: var(--color-focus);
+}
+
+input[aria-invalid='true'] {
+  border-bottom-color: var(--color-error);
+}
+
+input:disabled,
+select:disabled,
+textarea:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 .feedback {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
+  min-height: 1lh;
+  font-size: var(--text-sm);
+  color: var(--color-success);
 }
 
 .feedback--error {
-  color: #b91c1c;
+  color: var(--color-error);
 }
 
-.feedback--ok {
-  color: var(--color-cta);
+.card__submit {
+  justify-self: start;
 }
 
-button:disabled {
-  opacity: 0.7;
-  cursor: wait;
+.card__submit[aria-busy='true'] {
+  cursor: progress;
 }
 
-@media (min-width: 900px) {
-  .booking__wrap {
-    grid-template-columns: 1fr 1.1fr;
-    gap: 3rem;
+@media (min-width: 60rem) {
+  .booking__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+
+  .booking__intro {
+    grid-column: 1 / span 5;
+  }
+
+  .card {
+    grid-column: 7 / -1;
+  }
+}
+
+h2 {
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 </style>

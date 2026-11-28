@@ -1,30 +1,38 @@
 <script setup lang="ts">
 const clinic = useClinic()
-
 </script>
 
 <template>
-  <section id="prices" class="section prices">
-    <div class="container">
-      <div class="section-heading">
+  <section id="prices" class="section section--paper-2 prices">
+    <div class="container split">
+      <div class="head">
         <h2>{{ clinic.prices.title }}</h2>
         <p>{{ clinic.prices.subtitle }}</p>
       </div>
 
-      <div class="prices__card">
-        <ul class="prices__list">
-          <li v-for="item in clinic.prices.items" :key="item.name">
-            <span class="prices__name">
-              {{ item.name }}
-              <small v-if="item.hint">{{ item.hint }}</small>
-            </span>
-            <span class="prices__dots" aria-hidden="true" />
-            <strong>{{ item.price }}</strong>
-          </li>
-        </ul>
+      <div class="body">
+        <table class="prices__table">
+          <caption class="visually-hidden">{{ clinic.prices.title }}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Услуга</th>
+              <th scope="col" class="num">Стоимость</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="item in clinic.prices.items" :key="item.name">
+              <th scope="row">
+                {{ item.name }}
+                <small v-if="item.hint">{{ item.hint }}</small>
+              </th>
+              <td class="num">{{ item.price }}</td>
+            </tr>
+          </tbody>
+        </table>
+
         <div class="prices__foot">
-          <p>{{ clinic.prices.note }}</p>
-          <a class="btn btn-primary" href="#booking">Узнать точную стоимость</a>
+          <p class="label">{{ clinic.prices.note }}</p>
+          <a class="btn" href="#booking">Узнать точную стоимость</a>
         </div>
       </div>
     </div>
@@ -32,73 +40,75 @@ const clinic = useClinic()
 </template>
 
 <style scoped>
-.prices__card {
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-md);
-  overflow: hidden;
+.prices__table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: var(--rule-head) solid var(--color-ink);
 }
 
-.prices__list {
-  list-style: none;
-  margin: 0;
-  padding: 0.5rem 0;
-}
-
-.prices__list li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-  padding: 0.95rem 1.4rem;
-  transition: background 180ms ease;
-}
-
-.prices__list li + li {
-  border-top: 1px solid var(--color-border);
-}
-
-.prices__list li:hover {
-  background: var(--color-bg-soft);
-}
-
-.prices__name {
-  font-weight: 500;
-}
-
-.prices__name small {
-  display: block;
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
-}
-
-.prices__dots {
-  flex: 1;
-  min-width: 1rem;
-  border-bottom: 1px dotted var(--color-border);
-}
-
-.prices__list strong {
-  font-family: var(--font-heading);
-  color: var(--color-primary-dark);
+.prices__table thead th {
+  padding: var(--space-sm) 0;
+  font-size: var(--text-sm);
+  font-weight: 400;
+  color: var(--color-muted);
+  text-align: left;
   white-space: nowrap;
 }
 
+.prices__table thead .num {
+  text-align: right;
+}
+
+.prices__table tbody tr {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.prices__table tbody th {
+  padding: var(--space-md) var(--space-lg) var(--space-md) 0;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: var(--serif-small);
+  font-size: var(--text-lg);
+  line-height: 1.3;
+  color: var(--color-ink);
+}
+
+.prices__table small {
+  display: block;
+  margin-top: var(--space-2xs);
+  max-width: 52ch;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.prices__table td {
+  padding-block: var(--space-md);
+  text-align: right;
+  vertical-align: top;
+  white-space: nowrap;
+  font-size: var(--text-lg);
+  color: var(--color-ink);
+}
+
 .prices__foot {
-  display: grid;
-  gap: 1rem;
-  padding: 1.25rem 1.4rem;
-  background: var(--color-bg-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-.prices__foot p {
-  color: var(--color-text-muted);
-  font-size: 0.92rem;
+.prices__foot .label {
+  max-width: 44ch;
 }
 
-@media (min-width: 720px) {
-  .prices__foot {
-    grid-template-columns: 1fr auto;
-    align-items: center;
-  }
+h2 {
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 </style>

@@ -1,231 +1,261 @@
-/* Design system: UI UX Pro Max - DentalClinicLanding
-   Colors: medical teal + health green | Fonts: Figtree + Noto Sans */
-
-@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap');
+/* Hallmark · shape: Split Studio (draw 772f8b) · genre: editorial · theme: Atelier (deal 2/3, seed professional-dental-clinic-central-126e·e5b775e9·2026-11-28·r0) · redesign: full · job: book
+ * hero: Stage (swapped from Index: the services keep their own switcher) · nav: slab · footer: mast (swapped from index columns: no sitemap) · imagery: photographs, the user's 6, warm · signature: the hero photograph hung as a matted print, its wall label pencilled with the address and the 5,0
+ * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a clinic page can read as any clinic; every head and label carries Московская, 12, the metro, the real prices or the real 5,0 */
+/* Hallmark · hero-review: fix · 5 findings · 2 resolved 2 partial 1 to owner · finish-review: subagent · 8 findings · 6 resolved 1 dismissed (type size: body renders 16px, labels 14px; read from a downscaled capture) 1 to owner (stock subheads) · gap: none */
+/* Hallmark · dropped @click="next", @click="prev", chevron-left, chevron-right · the team carousel; four doctors fit one ruled list, nothing is left to page through */
+/* Hallmark · dropped item.icon · the advantages read as a ruled list in type; icon tiles over heads are gate 3 */
+/* Hallmark · dropped arrow, clock, mail, map · decorative icons beside links and contact heads; the words carry them in the Atelier wall label style */
+/* Hallmark · reworded "Время работы" heading to the timetable caption "Время работы" · the hours are now a table and its caption names it */
+/* Hallmark · waive 49b · the map link wraps to two lines only at 320 · «Как добраться: открыть в Яндекс Картах» is the clinic route phrase and stays whole */
+/* Hallmark · waive 59 · ten clinic blocks kept from the owner page, parted by paper bands and varied gaps · the patient path needs prices, reviews, team, booking and the map */
+/* Hallmark · dismissed 28a · the lazy images are the services and about photographs below the fold; the hero print carries fetchpriority high */
+/* Hallmark · dismissed 25 · .head p is a one-line lede under a section head and footer cells are links, both under 28ch rule for captions */
+/* Hallmark · dismissed 49 · .btn sets white-space nowrap for every button label on the page */
+/* Hallmark · reworded hero headline "Стоматология в центре Минска, где лечат бережно и без лишних трат" to "Бережная стоматология на Московской, 12" · 58 caps the hero head at seven words */
+/* Hallmark · dropped hero eyebrow "MedStar · 5 минут от метро «Институт культуры»" · 54 names it; the fact moved to the print's wall label */
+/* Hallmark · waive 8 · kept the clinic's section sequence in new compositions · the content order is the owner's patient path */
+@import url('https://fonts.googleapis.com/css2?family=Onest:wght@400&family=Spectral:wght@300;400&display=swap');
+@import url('./tokens.css');
+@import url('./base.css');
 
 :root {
-  --color-primary: #0891b2;
-  --color-primary-dark: #0e7490;
-  --color-secondary: #22d3ee;
-  --color-cta: #16a34a;
-  --color-cta-hover: #15803d;
-  --color-bg: #f0fdfa;
-  --color-bg-soft: #ecfeff;
-  --color-surface: #ffffff;
-  --color-text: #134e4a;
-  --color-text-muted: #3f6f6a;
-  --color-border: #cce8e4;
-  --color-star: #eab308;
-
-  --font-heading: 'Figtree', system-ui, sans-serif;
-  --font-body: 'Noto Sans', system-ui, sans-serif;
-
-  --shadow-sm: 0 1px 2px rgba(19, 78, 74, 0.06);
-  --shadow-md: 0 8px 24px rgba(8, 145, 178, 0.12);
-  --shadow-lg: 0 20px 40px rgba(8, 145, 178, 0.16);
-
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-
-  --header-h: 72px;
-  --container: 1120px;
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+  --nav-h: 72px;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 12px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  scroll-padding-top: calc(var(--nav-h) + var(--space-md));
 }
 
 body {
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 16px;
+  color: var(--color-ink-2);
   line-height: 1.6;
-  color: var(--color-text);
-  background: var(--color-bg);
-  -webkit-font-smoothing: antialiased;
-}
-
-img {
-  max-width: 100%;
-  display: block;
+  background: var(--color-paper);
 }
 
 a {
-  color: inherit;
   text-decoration: none;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
 h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-heading);
-  line-height: 1.2;
-  margin: 0;
-  letter-spacing: -0.02em;
+h2 {
+  font-weight: var(--display-weight);
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 
-p {
-  margin: 0;
+h3 {
+  font-weight: var(--serif-small);
+  color: var(--color-ink);
 }
 
-.container {
-  width: min(100% - 2rem, var(--container));
-  margin-inline: auto;
-}
-
+/* Sections: the outer owns paper and rhythm, the container owns width */
 .section {
-  padding: clamp(3.5rem, 6vw, 5.5rem) 0;
+  padding-block: var(--section-gap-s);
 }
 
-.section-heading {
-  max-width: 40rem;
-  margin-bottom: 2.5rem;
+.section--gap {
+  padding-block: var(--section-gap);
 }
 
-.section-heading h2 {
-  font-size: clamp(1.75rem, 3vw, 2.35rem);
-  color: var(--color-text);
-  margin-bottom: 0.65rem;
+.section--paper-2 {
+  background: var(--color-paper-2);
 }
 
-.section-heading p {
-  color: var(--color-text-muted);
-  font-size: 1.05rem;
+.split {
+  display: grid;
+  gap: var(--space-2xl) var(--gap-columns);
+  align-items: start;
 }
 
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  background: var(--color-cta);
-  color: #fff;
-  padding: 0.75rem 1rem;
-  z-index: 1000;
-  border-radius: var(--radius-sm);
+.head p {
+  margin-top: var(--space-md);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-muted);
+  max-width: 34ch;
 }
 
-.skip-link:focus {
-  left: 1rem;
-  top: 1rem;
+.label {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
+.label strong {
+  font-weight: 400;
+  color: var(--color-ink);
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .split > .head {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-xl));
+  }
+
+  .split > .body {
+    grid-column: 6 / -1;
+  }
+}
+
+/* Controls: one hairline-outlined control in ink, and the underlined link */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.75rem 1.35rem;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.98rem;
-  border: 2px solid transparent;
+  gap: var(--space-xs);
+  min-height: 52px;
+  padding-inline: var(--space-lg);
+  border: var(--rule-hair) solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  white-space: nowrap;
   cursor: pointer;
-  transition: background 200ms ease, color 200ms ease, border-color 200ms ease,
-    transform 200ms ease, box-shadow 200ms ease;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .btn:active {
-  transform: translateY(1px) scale(0.98);
+  background: var(--color-ink-2);
+  color: var(--color-paper);
 }
 
 .btn:focus-visible {
-  outline: 3px solid var(--color-secondary);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
-.btn-primary {
-  background: var(--color-cta);
-  color: #fff;
-  box-shadow: 0 8px 20px rgba(22, 163, 74, 0.28);
-}
-
-.btn-primary:hover {
-  background: var(--color-cta-hover);
-  transform: translateY(-1px);
-}
-
-.btn-secondary {
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
   background: transparent;
-  color: var(--color-primary-dark);
-  border-color: var(--color-primary);
+  color: var(--color-ink);
 }
 
-.btn-secondary:hover {
-  background: rgba(8, 145, 178, 0.08);
-  transform: translateY(-1px);
+.link {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
 }
 
-.btn-ghost {
-  background: rgba(255, 255, 255, 0.18);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(6px);
+.link:hover {
+  color: var(--color-accent);
 }
 
-.btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.28);
+.link:active {
+  color: var(--color-ink-2);
 }
 
-.btn-ghost-dark {
-  background: var(--color-surface);
-  color: var(--color-primary-dark);
-  border-color: var(--color-border);
+.link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-/* Липкая панель действий на мобильных: звонок и запись всегда под пальцем */
+/* Card stock: cotton, fibre, one light from the top left */
+.stock {
+  position: relative;
+  border-radius: 2px;
+  background: var(--fibre) 0 0 / 220px, linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade));
+  box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit);
+}
+
+.stock::before {
+  content: '';
+  position: absolute;
+  inset: 0.875rem;
+  border: var(--rule-hair) solid var(--color-card-edge);
+  pointer-events: none;
+}
+
+/* A ruled list opens on the ink rule */
+.ruled {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-head) solid var(--color-ink);
+}
+
+.ruled > * + * {
+  border-top: var(--rule-hair) solid var(--color-rule);
+}
+
+.dropcap::first-letter {
+  float: left;
+  font: var(--serif-small) 3.3em/0.8 var(--font-display);
+  padding: 0.1em 0.12em 0 0;
+  color: var(--color-accent);
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-md);
+  top: var(--space-md);
+  z-index: var(--z-tooltip);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* The sticky booking bar on phones: call and book always under the thumb */
 .mobile-cta {
   position: fixed;
   inset: auto 0 0 0;
-  z-index: 60;
+  z-index: var(--z-sticky);
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  border-top: 1px solid var(--color-border);
-  box-shadow: 0 -8px 24px rgba(8, 145, 178, 0.12);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-md) calc(var(--space-sm) + env(safe-area-inset-bottom));
+  background: var(--color-paper);
+  border-top: var(--rule-hair) solid var(--color-rule);
 }
 
-@media (max-width: 899px) {
+.mobile-cta .btn {
+  min-height: 48px;
+  padding-inline: var(--space-md);
+}
+
+.mobile-cta .btn--solid {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.mobile-cta .btn--solid:hover {
+  background: var(--color-ink-2);
+}
+
+@media (max-width: 59.99rem) {
   body {
     padding-bottom: 76px;
   }
 }
 
-@media (min-width: 900px) {
+@media (min-width: 60rem) {
   .mobile-cta {
     display: none;
   }

@@ -1,184 +1,233 @@
 <script setup lang="ts">
 const clinic = useClinic()
+const [rating, ratings] = clinic.hero.trust
 </script>
 
 <template>
   <section id="top" class="hero">
-    <div class="hero__media" aria-hidden="true">
-      <img
-        :src="clinic.hero.image"
-        :alt="clinic.hero.imageAlt"
-        class="hero__img"
-        fetchpriority="high"
-        width="1920"
-        height="1080"
-      />
-      <div class="hero__scrim" />
-    </div>
-
-    <div class="container hero__content">
-      <p class="hero__eyebrow rise" style="--d: 0ms">
-        {{ clinic.brand.name }} · {{ clinic.hero.eyebrow }}
-      </p>
-      <h1 class="rise" style="--d: 90ms">{{ clinic.hero.headline }}</h1>
-      <p class="hero__sub rise" style="--d: 180ms">{{ clinic.hero.subheadline }}</p>
-      <div class="hero__actions rise" style="--d: 270ms">
-        <a class="btn btn-primary" href="#booking">{{ clinic.hero.ctaPrimary }}</a>
-        <a class="btn btn-ghost" href="#prices">{{ clinic.hero.ctaSecondary }}</a>
-      </div>
-      <a
-        class="hero__trust rise"
-        style="--d: 360ms"
-        :href="clinic.reviews.yandexUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Открыть отзывы на Яндекс Картах"
-      >
-        <div v-for="t in clinic.hero.trust" :key="t.label" class="hero__trust-item">
-          <strong>{{ t.value }}</strong>
-          <span>{{ t.label }}</span>
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1>{{ clinic.hero.headline }}</h1>
+        <p class="lead">{{ clinic.hero.subheadline }}</p>
+        <div class="hero__actions">
+          <a class="btn" href="#booking">{{ clinic.hero.ctaPrimary }}</a>
+          <a class="link" href="#prices">{{ clinic.hero.ctaSecondary }}</a>
         </div>
-      </a>
+      </div>
+
+      <figure class="print stock">
+        <div class="print__photo" data-slot="hero" data-alt="Пациент в кресле MedStar, тёплый дневной свет">
+          <img
+            :src="clinic.hero.image"
+            :alt="clinic.hero.imageAlt"
+            fetchpriority="high"
+            width="1920"
+            height="1280"
+          />
+        </div>
+        <figcaption class="print__label">
+          <span>
+            <strong>{{ clinic.contacts.address.street }}</strong><br />
+            {{ clinic.hero.eyebrow }}
+          </span>
+          <a
+            v-if="rating && ratings"
+            class="print__rating"
+            :href="clinic.reviews.yandexUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Открыть отзывы на Яндекс Картах"
+          >
+            <strong>{{ rating.value }}</strong> {{ rating.label }}<br />
+            {{ ratings.value }} {{ ratings.label }}
+          </a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 </template>
 
 <style scoped>
+/* Stage: the head on five columns, the print on seven, under the still air */
 .hero {
   position: relative;
-  min-height: min(88vh, 760px);
+  isolation: isolate;
   display: grid;
-  align-items: end;
-  overflow: hidden;
-  color: #fff;
-}
-
-.hero__media {
-  position: absolute;
-  inset: 0;
-}
-
-.hero__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.02);
-  animation: heroZoom 14s ease-out forwards;
-}
-
-@keyframes heroZoom {
-  to {
-    transform: scale(1.08);
-  }
-}
-
-.hero__scrim {
-  position: absolute;
-  inset: 0;
+  align-items: center;
+  min-height: calc(100dvh - var(--nav-h));
+  padding-block: var(--space-2xl);
   background:
-    linear-gradient(180deg, rgba(8, 70, 80, 0.35) 0%, rgba(8, 60, 70, 0.78) 70%, rgba(6, 45, 52, 0.9) 100%),
-    linear-gradient(90deg, rgba(8, 60, 70, 0.55), transparent 55%);
+    var(--air-2) 70% 30% / 140% 140% no-repeat,
+    var(--air) center / cover no-repeat,
+    var(--color-paper);
 }
 
-.hero__content {
-  position: relative;
-  z-index: 1;
-  padding-bottom: clamp(3rem, 8vw, 5.5rem);
-  padding-top: 6rem;
-  max-width: 42rem;
-  margin-left: auto;
-  margin-right: auto;
-  width: min(100% - 2rem, var(--container));
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain);
+  background-size: 180px;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 
-.hero__eyebrow {
-  display: inline-block;
-  padding: 0.4rem 0.85rem;
-  margin-bottom: 1.1rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-heading);
-  font-size: 0.85rem;
-  font-weight: 600;
+.hero__grid {
+  display: grid;
+  gap: var(--space-xl);
+  align-items: center;
+}
+
+.hero__text {
+  animation: settle 0.6s var(--ease-out) both;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 5vw, 3.4rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  max-width: 16ch;
-  margin-bottom: 1rem;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.25);
+  /* «стоматология» is the longest word: the head is sized so it never breaks inside it */
+  max-width: 20ch;
+  font-size: clamp(2.25rem, 3.6vw + 0.5rem, 3.75rem);
+  line-height: 1.04;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
 }
 
-.hero__sub {
-  font-size: 1.08rem;
-  opacity: 0.92;
-  max-width: 44ch;
-  margin-bottom: 1.75rem;
-}
-
-.hero__trust {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.5rem;
-  margin-top: 2rem;
-  max-width: 30rem;
-  padding: 0.9rem 1rem;
-  border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
-  transition: background 200ms ease;
-}
-
-.hero__trust:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.hero__trust-item strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  line-height: 1.1;
-}
-
-.hero__trust-item:first-child strong::after {
-  content: ' ★';
-  color: var(--color-star);
-}
-
-.hero__trust-item span {
-  font-size: 0.78rem;
-  opacity: 0.85;
-  line-height: 1.3;
-  display: block;
-}
-
-.rise {
-  opacity: 0;
-  transform: translateY(16px);
-  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) forwards;
-}
-
-@keyframes rise {
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.hero .lead {
+  margin-top: var(--space-lg);
+  max-width: 30ch;
+  color: var(--color-ink-2);
 }
 
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  align-items: center;
+  gap: var(--space-md) var(--space-xl);
+  margin-top: var(--space-xl);
 }
 
-@media (min-width: 900px) {
-  .hero__content {
-    margin-left: max(calc((100% - var(--container)) / 2), 1rem);
+/* The print: the photograph on a cotton mat, its wall label beneath */
+.print {
+  margin: 0;
+  padding: var(--space-lg) var(--space-lg) var(--space-md);
+  animation: settle 0.6s var(--ease-out) 80ms both;
+}
+
+.print::before {
+  inset: var(--space-sm);
+}
+
+.print__photo {
+  aspect-ratio: 4 / 3;
+  outline: 1px solid var(--color-scrim);
+  outline-offset: -1px;
+}
+
+.print__photo img {
+  object-position: 30% 40%;
+}
+
+.print__label {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-lg);
+  padding-top: var(--space-md);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--color-pencil);
+  text-shadow: 0 1px 0 var(--lit);
+}
+
+.print__label strong {
+  font-family: var(--font-display);
+  font-weight: var(--serif-small);
+  font-size: var(--text-md);
+  color: var(--color-ink);
+}
+
+/* the pencilled edition: a blank rule for the hand before the address */
+.print__label > span strong::before {
+  content: '';
+  display: inline-block;
+  width: 3em;
+  margin-right: var(--space-xs);
+  border-bottom: var(--rule-hair) solid var(--color-pencil);
+  vertical-align: 0.2em;
+}
+
+.print__rating {
+  text-align: right;
+  border-radius: 2px;
+  transition: color var(--dur-short) var(--ease-out);
+}
+
+.print__rating:hover,
+.print__rating:hover strong {
+  color: var(--color-accent);
+}
+
+.print__rating:active {
+  color: var(--color-ink);
+}
+
+.print__rating:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (min-width: 60rem) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    gap: var(--space-3xl);
+  }
+}
+
+@media (max-width: 59.99rem) {
+  .hero {
+    min-height: 0;
+    padding-block: var(--space-xl);
+  }
+
+  .hero__actions {
+    margin-top: var(--space-lg);
+  }
+}
+
+@media (max-width: 40rem) {
+  .print {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+
+  .print::before {
+    inset: var(--space-xs);
+  }
+
+  .print__label {
+    flex-direction: column;
+    align-items: start;
+    gap: var(--space-xs);
+  }
+
+  .print__rating {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__text,
+  .print {
+    animation: none;
   }
 }
 </style>

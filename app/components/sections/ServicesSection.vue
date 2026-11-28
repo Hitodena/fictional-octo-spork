@@ -1,34 +1,76 @@
 <script setup lang="ts">
 const clinic = useClinic()
+const items = clinic.services.items
 
+// Without script every panel shows in order; after mount one is chosen at a time
+const active = ref(0)
+const mounted = ref(false)
+const tabs = ref<HTMLButtonElement[]>([])
+onMounted(() => (mounted.value = true))
+
+function choose(i: number, focus = false) {
+  active.value = (i + items.length) % items.length
+  if (focus) tabs.value[active.value]?.focus()
+}
+
+function onKey(e: KeyboardEvent, i: number) {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]
+  if (step) {
+    e.preventDefault()
+    choose(i + step, true)
+  } else if (e.key === 'Home' || e.key === 'End') {
+    e.preventDefault()
+    choose(e.key === 'Home' ? 0 : items.length - 1, true)
+  }
+}
 </script>
 
 <template>
-  <section id="services" class="section services">
-    <div class="container">
-      <div class="section-heading">
+  <section id="services" class="section section--gap services">
+    <div class="container services__grid">
+      <div class="services__head">
         <h2>{{ clinic.services.title }}</h2>
-        <p>{{ clinic.services.subtitle }}</p>
+        <p class="services__sub">{{ clinic.services.subtitle }}</p>
+
+        <div class="tabs ruled" role="tablist" aria-label="Направления лечения" aria-orientation="vertical">
+          <button
+            v-for="(item, i) in items"
+            :id="`service-tab-${i}`"
+            :key="item.title"
+            ref="tabs"
+            class="tab"
+            type="button"
+            role="tab"
+            :aria-selected="i === active"
+            :aria-controls="`service-panel-${i}`"
+            :tabindex="i === active ? 0 : -1"
+            @click="choose(i)"
+            @keydown="onKey($event, i)"
+          >
+            {{ item.title }}
+          </button>
+        </div>
       </div>
 
-      <div class="services__grid">
-        <a
-          v-for="item in clinic.services.items"
+      <div class="services__panels">
+        <article
+          v-for="(item, i) in items"
+          :id="`service-panel-${i}`"
           :key="item.title"
-          class="service"
-          :href="item.href"
-         
+          class="panel"
+          role="tabpanel"
+          :aria-labelledby="`service-tab-${i}`"
+          :hidden="mounted && i !== active"
         >
-          <img :src="item.image" :alt="item.title" width="560" height="360" />
-          <div class="service__body">
+          <div class="panel__photo" :data-slot="`service-${i + 1}`" :data-alt="`${item.title}: кабинет или работа врача MedStar`">
+            <img :src="item.image" alt="" width="1400" height="933" loading="lazy" />
+          </div>
+          <div class="panel__text">
             <h3>{{ item.title }}</h3>
             <p>{{ item.text }}</p>
-            <span class="more">
-              Подробнее
-              <UiIcon name="arrow" :size="18" />
-            </span>
+            <a class="link" :href="item.href">Записаться на приём</a>
           </div>
-        </a>
+        </article>
       </div>
     </div>
   </section>
@@ -37,68 +79,117 @@ const clinic = useClinic()
 <style scoped>
 .services__grid {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-2xl) var(--gap-columns);
 }
 
-.service {
+.services__sub {
+  margin-top: var(--space-md);
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.tabs {
   display: grid;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-md);
-  transition: transform 220ms ease, box-shadow 220ms ease;
-  cursor: pointer;
+  margin-top: var(--space-2xl);
 }
 
-.service:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
-}
-
-.service:hover img {
-  transform: scale(1.03);
-}
-
-.service:focus-visible {
-  outline: 3px solid var(--color-secondary);
-  outline-offset: 3px;
-}
-
-.service img {
+.tab {
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  background: var(--color-bg-soft);
-  transition: transform 400ms ease;
+  min-height: 64px;
+  padding: var(--space-md) 0;
+  border: 0;
+  border-top: var(--rule-hair) solid var(--color-rule);
+  background: transparent;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: var(--serif-small);
+  font-size: clamp(1.125rem, 0.9vw + 0.75rem, 1.625rem);
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: color var(--dur-short) var(--ease-out);
 }
 
-.service__body {
-  padding: 1.25rem 1.35rem 1.4rem;
+.tab:first-child {
+  border-top: 0;
 }
 
-h3 {
-  font-size: 1.15rem;
-  margin-bottom: 0.45rem;
+.tab:hover {
+  color: var(--color-ink);
 }
 
-p {
-  color: var(--color-text-muted);
-  font-size: 0.95rem;
-  margin-bottom: 0.9rem;
+.tab:active {
+  color: var(--color-ink-2);
 }
 
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-family: var(--font-heading);
-  font-weight: 600;
-  color: var(--color-primary-dark);
+.tab[aria-selected='true'] {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
 }
 
-@media (min-width: 768px) {
+.tab:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.services__panels {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+.panel {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.panel__photo {
+  aspect-ratio: 5 / 4;
+  outline: 1px solid var(--color-scrim);
+  outline-offset: -1px;
+}
+
+.panel__photo img {
+  object-position: 50% 35%;
+}
+
+.panel__text {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  max-width: 52ch;
+}
+
+.panel__text h3 {
+  font-size: var(--text-title);
+}
+
+@media (min-width: 60rem) {
   .services__grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
   }
+
+  .services__head {
+    grid-column: 1 / span 5;
+  }
+
+  .services__panels {
+    grid-column: 7 / -1;
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+h2 {
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 </style>

@@ -1,0 +1,38 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Split Studio",
+  "theme": "atelier",
+  "axes": "light/roman-serif/cool",
+  "hero": "Stage",
+  "nav": "slab",
+  "footer": "mast",
+  "imagery": "photographs, the user 6, warm",
+  "photos": [],
+  "entry": "settle",
+  "fingerprint": "split-studio/stage/slab/mast/switcher/table",
+  "sections": [
+   "hero",
+   "switcher",
+   "table",
+   "quote-led",
+   "rows",
+   "split",
+   "rows",
+   "rows",
+   "form",
+   "schedule",
+   "footer"
+  ],
+  "signature": "the hero photograph as a matted print with a pencilled wall label",
+  "waived": [
+   "49b",
+   "59",
+   "8"
+  ],
+  "prompt": "a professional dental clinic in central Minsk; patients book a visit by phone or form; luxury, soft",
+  "date": "2026-11-28"
+ }
+]
