@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { animate, stagger } from 'animejs'
+
 const clinic = useClinic()
 const items = clinic.services.items
 
@@ -6,11 +8,49 @@ const items = clinic.services.items
 const active = ref(0)
 const mounted = ref(false)
 const tabs = ref<HTMLButtonElement[]>([])
-onMounted(() => (mounted.value = true))
+const panel = (n: number) => document.getElementById(`service-panel-${n}`)
+let seq = 0
 
-function choose(i: number, focus = false) {
-  active.value = (i + items.length) % items.length
-  if (focus) tabs.value[active.value]?.focus()
+onMounted(() => {
+  mounted.value = true
+  // Скрытые панели с loading="lazy" не грузят фото: подгружаем заранее, чтобы смена была без пустого кадра
+  items.forEach((item) => (new Image().src = item.image))
+})
+
+async function choose(i: number, focus = false) {
+  const next = (i + items.length) % items.length
+  if (focus) tabs.value[next]?.focus()
+  if (next === active.value) return
+
+  const token = ++seq
+  const current = panel(active.value)
+  if (current && !prefersReducedMotion()) {
+    await animate(current, { opacity: 0, y: 12, duration: 260, ease: 'inQuad' })
+    if (token !== seq) return // пока гасла панель, выбрали другую: побеждает последний клик
+  }
+
+  active.value = next
+  await nextTick()
+  // Быстрые клики могли оставить инлайн-стили гашения на любой панели
+  items.forEach((_, n) => panel(n)?.removeAttribute('style'))
+
+  const el = panel(next)
+  if (!el || prefersReducedMotion()) return
+  animate(el.querySelector('.panel__photo img')!, {
+    opacity: [0, 1],
+    scale: [1.06, 1],
+    duration: 1100,
+    ease: 'outExpo',
+    onComplete: clearMotion,
+  })
+  animate(el.querySelectorAll('.panel__text > *'), {
+    opacity: [0, 1],
+    y: [16, 0],
+    duration: 800,
+    delay: stagger(70, { start: 120 }),
+    ease: 'outExpo',
+    onComplete: clearMotion,
+  })
 }
 
 function onKey(e: KeyboardEvent, i: number) {

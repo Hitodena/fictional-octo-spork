@@ -9,7 +9,7 @@ const clinic = useClinic()
         <h2>{{ clinic.about.title }}</h2>
         <p class="dropcap">{{ clinic.about.text }}</p>
         <p class="about__years" aria-label="Опыт клиники">
-          <strong>{{ clinic.about.years }}</strong>
+          <strong :data-count="clinic.about.years">{{ clinic.about.years }}</strong>
           <span class="label">{{ clinic.about.yearsLabel }}</span>
         </p>
         <p class="about__tagline">{{ clinic.brand.tagline }}</p>
@@ -25,9 +25,6 @@ const clinic = useClinic()
             loading="lazy"
           />
         </div>
-        <figcaption class="label">
-          <strong>{{ clinic.about.imageAlt }}</strong>, {{ clinic.contacts.address.street }}
-        </figcaption>
       </figure>
     </div>
   </section>
@@ -58,6 +55,8 @@ const clinic = useClinic()
 }
 
 .about__years strong {
+  min-width: 2.2ch;
+  font-variant-numeric: tabular-nums;
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-size: var(--text-display-s);
@@ -83,10 +82,6 @@ const clinic = useClinic()
 
 .about__photo img {
   object-position: 62% 50%;
-}
-
-.about__figure figcaption {
-  margin-top: var(--space-sm);
 }
 
 @media (min-width: 60rem) {

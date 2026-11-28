@@ -6,7 +6,7 @@ const [rating, ratings] = clinic.hero.trust
 <template>
   <section id="top" class="hero">
     <div class="container hero__grid">
-      <div class="hero__text">
+      <div class="hero__text" data-hero="text">
         <h1>{{ clinic.hero.headline }}</h1>
         <p class="lead">{{ clinic.hero.subheadline }}</p>
         <div class="hero__actions">
@@ -15,7 +15,7 @@ const [rating, ratings] = clinic.hero.trust
         </div>
       </div>
 
-      <figure class="print stock">
+      <figure class="print stock" data-hero="print">
         <div class="print__photo" data-slot="hero" data-alt="Пациент в кресле MedStar, тёплый дневной свет">
           <img
             :src="clinic.hero.image"
@@ -80,10 +80,6 @@ const [rating, ratings] = clinic.hero.trust
   align-items: center;
 }
 
-.hero__text {
-  animation: settle 0.6s var(--ease-out) both;
-}
-
 .hero h1 {
   /* «стоматология» is the longest word: the head is sized so it never breaks inside it */
   max-width: 20ch;
@@ -112,7 +108,6 @@ const [rating, ratings] = clinic.hero.trust
 .print {
   margin: 0;
   padding: var(--space-lg) var(--space-lg) var(--space-md);
-  animation: settle 0.6s var(--ease-out) 80ms both;
 }
 
 .print::before {
@@ -179,13 +174,6 @@ const [rating, ratings] = clinic.hero.trust
   outline-offset: 3px;
 }
 
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-}
-
 @media (min-width: 60rem) {
   .hero__grid {
     grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
@@ -224,10 +212,4 @@ const [rating, ratings] = clinic.hero.trust
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero__text,
-  .print {
-    animation: none;
-  }
-}
 </style>

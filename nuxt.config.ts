@@ -15,7 +15,7 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'description', content: clinic.seo.description },
-        { name: 'theme-color', content: '#0891B2' },
+        { name: 'theme-color', content: '#f1ece6' },
         { name: 'robots', content: 'index, follow, max-image-preview:large' },
         { property: 'og:type', content: 'website' },
         { property: 'og:locale', content: 'ru_BY' },
@@ -30,6 +30,14 @@ export default defineNuxtConfig({
         { name: 'geo.placename', content: 'Минск' },
         { name: 'geo.position', content: `${clinic.seo.geo.lat};${clinic.seo.geo.lng}` },
         { name: 'ICBM', content: `${clinic.seo.geo.lat}, ${clinic.seo.geo.lng}` },
+      ],
+      script: [
+        {
+          // До первой отрисовки прячем первый экран, чтобы anime.js проявил его без вспышки.
+          // Без JS или при сбое класс снимается сам через 2,5 с, и контент виден.
+          innerHTML:
+            "if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.classList.add('motion-pending');setTimeout(function(){d.classList.remove('motion-pending')},2500)}",
+        },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: clinic.brand.favicon },

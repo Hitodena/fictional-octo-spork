@@ -1,4 +1,6 @@
 ﻿<script setup lang="ts">
+import { animate } from 'animejs'
+
 const clinic = useClinic()
 
 const form = reactive({
@@ -10,6 +12,16 @@ const form = reactive({
 
 const status = ref<'idle' | 'loading' | 'success' | 'error'>('idle')
 const errorMsg = ref('')
+const feedback = ref<HTMLElement>()
+
+// Сообщение формы (ошибка или «письмо открыто») проявляется, а не появляется скачком
+watch(status, async (s) => {
+  if ((s !== 'error' && s !== 'success') || prefersReducedMotion()) return
+  await nextTick()
+  if (feedback.value) {
+    animate(feedback.value, { opacity: [0, 1], y: [6, 0], duration: 500, ease: 'outExpo', onComplete: clearMotion })
+  }
+})
 
 async function onSubmit() {
   errorMsg.value = ''
@@ -98,7 +110,7 @@ async function onSubmit() {
           <textarea id="comment" v-model="form.comment" name="comment" rows="3" />
         </div>
 
-        <p class="feedback" :class="{ 'feedback--error': status === 'error' }" aria-live="polite">
+        <p ref="feedback" class="feedback" :class="{ 'feedback--error': status === 'error' }" aria-live="polite">
           <span v-if="status === 'error'" role="alert">{{ errorMsg }}</span>
           <template v-else-if="status === 'success'">
             {{

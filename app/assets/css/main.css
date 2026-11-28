@@ -205,6 +205,12 @@ h3 {
   color: var(--color-accent);
 }
 
+/* Only the start state before anime.js takes over (app/plugins/motion.client.ts); the motion itself is JS */
+.motion-pending .header,
+.motion-pending [data-hero] {
+  opacity: 0;
+}
+
 .skip-link {
   position: absolute;
   left: var(--space-md);

@@ -14,7 +14,7 @@ const [lead, ...rest] = clinic.reviews.items
           target="_blank"
           rel="noopener noreferrer"
         >
-          <strong class="score__value">{{ clinic.reviews.rating }}</strong>
+          <strong class="score__value" :data-count="clinic.reviews.rating">{{ clinic.reviews.rating }}</strong>
           <span class="stars" aria-hidden="true">
             <UiIcon v-for="n in 5" :key="n" name="star" :size="16" />
           </span>

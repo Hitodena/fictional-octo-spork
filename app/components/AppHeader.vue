@@ -1,6 +1,22 @@
 <script setup lang="ts">
+import { animate, stagger } from 'animejs'
+
 const clinic = useClinic()
 const open = ref(false)
+
+// Пункты мобильного меню выезжают по очереди
+watch(open, async (isOpen) => {
+  if (!isOpen || prefersReducedMotion()) return
+  await nextTick()
+  animate('#mobile-menu nav a, #mobile-menu .mobile__phones a, #mobile-menu > .btn', {
+    opacity: [0, 1],
+    y: [-10, 0],
+    duration: 600,
+    delay: stagger(45),
+    ease: 'outExpo',
+    onComplete: clearMotion,
+  })
+})
 
 const links = [
   { href: '#services', label: 'Услуги' },
