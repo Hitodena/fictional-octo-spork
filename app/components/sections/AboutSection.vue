@@ -20,8 +20,8 @@ const clinic = useClinic()
           <img
             :src="clinic.about.image"
             :alt="clinic.about.imageAlt"
-            width="1400"
-            height="933"
+            width="1242"
+            height="1079"
             loading="lazy"
           />
         </div>

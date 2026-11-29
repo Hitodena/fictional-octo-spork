@@ -6,7 +6,7 @@ const clinic = useClinic()
   <footer class="footer">
     <div class="container">
       <div class="footer__mast">
-        <img :src="clinic.brand.logo" :alt="clinic.brand.name" width="140" height="40" class="logo" />
+        <AppLogo size="mast" />
         <p class="footer__tagline">{{ clinic.brand.tagline }}</p>
       </div>
 
@@ -57,11 +57,6 @@ const clinic = useClinic()
   gap: var(--space-lg);
   padding-bottom: var(--space-2xl);
   border-bottom: var(--rule-hair) solid var(--color-rule);
-}
-
-.logo {
-  height: clamp(48px, 6vw, 80px);
-  width: auto;
 }
 
 .footer__tagline {

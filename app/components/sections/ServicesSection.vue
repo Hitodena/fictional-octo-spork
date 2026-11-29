@@ -103,7 +103,7 @@ function onKey(e: KeyboardEvent, i: number) {
           :hidden="mounted && i !== active"
         >
           <div class="panel__photo" :data-slot="`service-${i + 1}`" :data-alt="`${item.title}: кабинет или работа врача MedStar`">
-            <img :src="item.image" alt="" width="1400" height="933" loading="lazy" />
+            <img :src="item.image" :alt="`${item.title} в MedStar`" width="1400" height="933" loading="lazy" />
           </div>
           <div class="panel__text">
             <h3>{{ item.title }}</h3>

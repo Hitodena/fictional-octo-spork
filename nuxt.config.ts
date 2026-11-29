@@ -22,8 +22,11 @@ export default defineNuxtConfig({
         { property: 'og:site_name', content: clinic.brand.name },
         { property: 'og:title', content: clinic.seo.title },
         { property: 'og:description', content: clinic.seo.description },
-        { property: 'og:url', content: clinic.seo.siteUrl },
-        { property: 'og:image', content: `${clinic.seo.siteUrl}${clinic.hero.image}` },
+        { property: 'og:url', content: `${clinic.seo.siteUrl}/` },
+        { property: 'og:image', content: `${clinic.seo.siteUrl}/images/share.jpg` },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: clinic.hero.imageAlt },
         { name: 'twitter:card', content: 'summary_large_image' },
         // GEO-метки для локального поиска
         { name: 'geo.region', content: clinic.seo.geo.region },

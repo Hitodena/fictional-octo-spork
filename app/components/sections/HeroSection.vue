@@ -21,13 +21,13 @@ const [rating, ratings] = clinic.hero.trust
             :src="clinic.hero.image"
             :alt="clinic.hero.imageAlt"
             fetchpriority="high"
-            width="1920"
-            height="1280"
+            width="1680"
+            height="1120"
           />
         </div>
         <figcaption class="print__label">
           <span>
-            <strong>{{ clinic.contacts.address.street }}</strong><br />
+            <span class="print__pencil" aria-hidden="true" /><strong>{{ clinic.contacts.address.street }}</strong><br />
             {{ clinic.hero.eyebrow }}
           </span>
           <a
@@ -145,9 +145,9 @@ const [rating, ratings] = clinic.hero.trust
 }
 
 /* the pencilled edition: a blank rule for the hand before the address */
-.print__label > span strong::before {
-  content: '';
+.print__pencil {
   display: inline-block;
+  transform-origin: left center;
   width: 3em;
   margin-right: var(--space-xs);
   border-bottom: var(--rule-hair) solid var(--color-pencil);

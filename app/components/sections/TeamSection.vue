@@ -10,11 +10,14 @@ const clinic = useClinic()
         <p>{{ clinic.team.subtitle }}</p>
       </div>
 
-      <ul class="body ruled team__list">
-        <li v-for="member in clinic.team.members" :key="member.name" class="member">
+      <ul class="body team__list">
+        <li v-for="(member, i) in clinic.team.members" :key="member.name" class="member">
+          <div class="member__photo" :data-slot="`doctor-${i + 1}`" :data-alt="`Портрет: ${member.name}`">
+            <img :src="member.photo" :alt="`${member.name}, ${member.description.toLowerCase()} MedStar`" width="560" height="374" loading="lazy" />
+          </div>
           <h3>{{ member.name }}</h3>
           <p class="member__role">{{ member.role }}</p>
-          <p class="member__desc">{{ member.description }}</p>
+          <p v-if="member.description !== member.role" class="member__desc">{{ member.description }}</p>
         </li>
       </ul>
     </div>
@@ -22,14 +25,34 @@ const clinic = useClinic()
 </template>
 
 <style scoped>
+.team__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .member {
   display: grid;
-  gap: var(--space-2xs) var(--gap-columns);
-  padding-block: var(--space-lg);
+  align-content: start;
+  gap: var(--space-2xs);
+}
+
+.member__photo {
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--space-sm);
+  outline: 1px solid var(--color-scrim);
+  outline-offset: -1px;
+}
+
+.member__photo img {
+  object-position: 50% 30%;
 }
 
 .member h3 {
-  font-size: var(--text-title);
+  font-size: var(--text-xl);
 }
 
 .member__role {
@@ -39,13 +62,12 @@ const clinic = useClinic()
 .member__desc {
   font-size: var(--text-sm);
   color: var(--color-muted);
-  max-width: 44ch;
+  max-width: 32ch;
 }
 
-@media (min-width: 48rem) {
-  .member {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 5fr);
-    align-items: baseline;
+@media (min-width: 60rem) {
+  .team__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

@@ -51,7 +51,7 @@ function closeMenu() {
   <header class="header" :class="{ 'is-scrolled': scrolled }">
     <div class="container header__inner">
       <a class="brand" href="#top" :aria-label="`${clinic.brand.name}, наверх`" @click="closeMenu">
-        <img :src="clinic.brand.logo" :alt="clinic.brand.name" width="140" height="40" />
+        <AppLogo />
       </a>
 
       <nav class="nav" aria-label="Основная навигация">
@@ -134,11 +134,9 @@ function closeMenu() {
 .brand {
   flex-shrink: 0;
   border-radius: 2px;
-}
-
-.brand img {
-  height: 32px;
-  width: auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .brand:focus-visible,

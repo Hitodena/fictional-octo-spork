@@ -29,6 +29,11 @@
 const clinic = useClinic()
 const { seo, contacts, brand, reviews, services, prices } = clinic
 
+// '139,60 – 210,00 руб.' → [139.6, 210]
+const toNumbers = (price: string) => (price.match(/\d+(?:,\d+)?/g) ?? []).map((n) => Number(n.replace(',', '.')))
+const allPrices = prices.groups.flatMap((g) => g.items.flatMap((i) => toNumbers(i.price)))
+const fmt = (n: number) => String(n).replace('.', ',')
+
 useHead({
   script: [
     {
@@ -45,13 +50,13 @@ useHead({
             '@type': 'Dentist',
             '@id': `${seo.siteUrl}/#clinic`,
             name: brand.name,
-            url: seo.siteUrl,
+            url: `${seo.siteUrl}/`,
             image: `${seo.siteUrl}${clinic.hero.image}`,
             logo: `${seo.siteUrl}${brand.logo}`,
             description: seo.description,
             telephone: contacts.phones.map((p) => p.href.replace('tel:', '')),
             email: contacts.email,
-            priceRange: '26–450 BYN',
+            priceRange: `${fmt(Math.min(...allPrices))}–${fmt(Math.max(...allPrices))} BYN`,
             currenciesAccepted: 'BYN',
             address: {
               '@type': 'PostalAddress',
@@ -60,7 +65,15 @@ useHead({
               addressCountry: 'BY',
             },
             geo: { '@type': 'GeoCoordinates', latitude: seo.geo.lat, longitude: seo.geo.lng },
-            hasMap: reviews.yandexUrl,
+            hasMap: clinic.map.linkUrl,
+            medicalSpecialty: 'Dentistry',
+            areaServed: { '@type': 'City', name: 'Минск' },
+            // Врачи с категориями: E-E-A-T для поиска и ИИ-ответов
+            employee: clinic.team.members.map((m) => ({
+              '@type': 'Person',
+              name: m.name,
+              jobTitle: m.description,
+            })),
             openingHoursSpecification: {
               '@type': 'OpeningHoursSpecification',
               dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
@@ -72,17 +85,27 @@ useHead({
             hasOfferCatalog: {
               '@type': 'OfferCatalog',
               name: prices.title,
-              itemListElement: prices.items.map((i) => ({
-                '@type': 'Offer',
-                itemOffered: { '@type': 'MedicalProcedure', name: i.name },
-                priceSpecification: {
-                  '@type': 'PriceSpecification',
-                  priceCurrency: 'BYN',
-                  // shortcut: берём нижнюю границу диапазона; при новых форматах цен — хранить min/max числами в конфиге
-                  minPrice: Number(i.price.replace(',', '.').match(/[\d.]+/)?.[0]),
-                },
+              itemListElement: prices.groups.map((g) => ({
+                '@type': 'OfferCatalog',
+                name: g.title,
+                itemListElement: g.items.map((i) => {
+                  const [min, max = min] = toNumbers(i.price)
+                  return {
+                    '@type': 'Offer',
+                    itemOffered: { '@type': 'MedicalProcedure', name: i.name },
+                    priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'BYN', minPrice: min, maxPrice: max },
+                  }
+                }),
               })),
             },
+          },
+          {
+            '@type': 'WebSite',
+            '@id': `${seo.siteUrl}/#website`,
+            url: `${seo.siteUrl}/`,
+            name: brand.name,
+            inLanguage: 'ru',
+            publisher: { '@id': `${seo.siteUrl}/#clinic` },
           },
           {
             '@type': 'FAQPage',

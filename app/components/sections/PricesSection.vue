@@ -11,24 +11,26 @@ const clinic = useClinic()
       </div>
 
       <div class="body">
-        <table class="prices__table">
-          <caption class="visually-hidden">{{ clinic.prices.title }}</caption>
-          <thead>
-            <tr>
-              <th scope="col">Услуга</th>
-              <th scope="col" class="num">Стоимость</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr v-for="item in clinic.prices.items" :key="item.name">
-              <th scope="row">
-                {{ item.name }}
-                <small v-if="item.hint">{{ item.hint }}</small>
-              </th>
-              <td class="num">{{ item.price }}</td>
-            </tr>
-          </tbody>
-        </table>
+        <div v-for="(group, gi) in clinic.prices.groups" :key="group.title" class="prices__group">
+          <h3 :id="`prices-${gi + 1}`">{{ group.title }}</h3>
+          <table class="prices__table" :aria-labelledby="`prices-${gi + 1}`">
+            <thead>
+              <tr>
+                <th scope="col">Услуга</th>
+                <th scope="col" class="num">Стоимость</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="item in group.items" :key="item.name">
+                <th scope="row">
+                  {{ item.name }}
+                  <small v-if="item.hint">{{ item.hint }}</small>
+                </th>
+                <td class="num">{{ item.price }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <div class="prices__foot">
           <p class="label">{{ clinic.prices.note }}</p>
@@ -40,6 +42,15 @@ const clinic = useClinic()
 </template>
 
 <style scoped>
+.prices__group + .prices__group {
+  margin-top: var(--space-2xl);
+}
+
+.prices__group h3 {
+  margin-bottom: var(--space-sm);
+  font-size: var(--text-xl);
+}
+
 .prices__table {
   width: 100%;
   border-collapse: collapse;

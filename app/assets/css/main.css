@@ -206,8 +206,11 @@ h3 {
 }
 
 /* Only the start state before anime.js takes over (app/plugins/motion.client.ts); the motion itself is JS */
-.motion-pending .header,
-.motion-pending [data-hero] {
+/* the picture and the bar stand from the first paint; only the words wait for the opening */
+.motion-pending .wm-ch,
+.motion-pending .header__inner > :not(.brand),
+.motion-pending [data-hero='text'],
+.motion-pending .print__label {
   opacity: 0;
 }
 
