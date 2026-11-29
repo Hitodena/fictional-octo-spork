@@ -131,7 +131,7 @@ const [lead, ...rest] = clinic.reviews.items
 .quote--lead p {
   font-family: var(--font-display);
   font-weight: var(--statement-weight);
-  font-size: var(--text-2xl);
+  font-size: clamp(var(--text-lg), 2vw + 0.75rem, var(--text-2xl));
   line-height: 1.3;
   letter-spacing: -0.01em;
   color: var(--color-ink);

@@ -122,4 +122,37 @@ h2 {
   overflow-wrap: break-word;
   min-width: 0;
 }
+
+/* Phones: the price drops under the service name, no column to squeeze */
+@media (max-width: 40rem) {
+  .prices__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .prices__table tbody tr {
+    display: grid;
+    gap: var(--space-2xs);
+    padding-block: var(--space-md);
+  }
+
+  .prices__table tbody th,
+  .prices__table td {
+    padding: 0;
+    font-size: var(--text-md);
+  }
+
+  .prices__table tbody th {
+    font-size: var(--text-lg);
+  }
+
+  .prices__table td {
+    text-align: left;
+    white-space: normal;
+    color: var(--color-accent);
+  }
+}
 </style>

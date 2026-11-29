@@ -76,6 +76,7 @@ const [rating, ratings] = clinic.hero.trust
 
 .hero__grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-xl);
   align-items: center;
 }
@@ -83,7 +84,7 @@ const [rating, ratings] = clinic.hero.trust
 .hero h1 {
   /* «стоматология» is the longest word: the head is sized so it never breaks inside it */
   max-width: 20ch;
-  font-size: clamp(2.25rem, 3.6vw + 0.5rem, 3.75rem);
+  font-size: clamp(2rem, 3.6vw + 0.75rem, 3.75rem);
   line-height: 1.04;
   overflow-wrap: break-word;
   min-width: 0;
